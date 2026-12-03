@@ -1,0 +1,27 @@
+# Blueprint Render : API Laravel + base PostgreSQL, en offre gratuite.
+# Sur render.com : New > Blueprint, puis choisir ce dépôt.
+services:
+  - type: web
+    name: sgh-api
+    runtime: docker
+    plan: free
+    rootDir: laravel
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: sgh-db
+          property: connectionString
+
+databases:
+  - name: sgh-db
+    plan: free
